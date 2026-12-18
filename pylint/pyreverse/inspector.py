@@ -227,6 +227,8 @@ class Linker(IdGeneratorMixIn, utils.LocalsVisitor):
             relative = astroid.modutils.is_relative(basename, context_file)
         else:
             relative = False
+        if not basename:
+            return
         for name in node.names:
             if name[0] == "*":
                 continue

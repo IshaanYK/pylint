@@ -308,6 +308,14 @@ def test_class_diagram_warns_for_uninferable_target(HANDLER: DiadefsHandler) -> 
     assert diagram.objects == []
 
 
+def test_relative_import_from_empty_modname_linker() -> None:
+    module = parse("from . import misspelled_module_name", module_name="pkg.__init__")
+    project = Project("pkg")
+    project.add_module(module)
+    linker = Linker(project)
+    linker.visit(module)
+
+
 @pytest.mark.parametrize(
     ("first", "second", "result"),
     [
